@@ -1,8 +1,15 @@
 class Solution:
-    def maxProfit(self, prices: List[int]) -> int:
-        min_price = inf
-        max_price = 0
-        for p in prices:
-            min_price = min(min_price , p)
-            max_price = max(max_price,p-min_price)
-        return max_price
+    def maxProfit(self, prices: list[int]) -> int:
+        min_p = prices[0]
+        max_p = 0
+
+        for i in range(1, len(prices)):
+            if prices[i] < min_p:
+                min_p = prices[i]
+
+            profit = prices[i] - min_p
+
+            if profit > max_p:
+                max_p = profit
+
+        return max_p
