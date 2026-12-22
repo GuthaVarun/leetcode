@@ -1,10 +1,8 @@
 class Solution:
-    def maxSubArray(self, nums: List[int]) -> int:            
-        result = nums[0]
-        total =0
-        for n in nums:
-            if total<0:
-                total = 0
-            total+=n
-            result = max(result,total)
-        return result
+    def maxSubArray(self, nums: list[int]) -> int:
+        c= nums[0]
+        m = nums[0]
+        for i in range(1,len(nums)):
+            c =max(nums[i],c+nums[i])    
+            m = max(c,m)
+        return m
